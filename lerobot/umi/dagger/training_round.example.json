@@ -1,0 +1,22 @@
+{
+  "checkpoint": "/home/user/models/pi05_exp4_badcase1_2_0916_040000/pretrained_model_pi05compat",
+  "fps": 30,
+  "split_seed": 1000,
+  "validation_fraction": 0.2,
+  "steps": 5000,
+  "batch_size": 4,
+  "sources": [
+    {
+      "root": "/data3/lerobot_exp4_pika_umi_11_30hz_plus_badcase0901_snackfix_plus_badcase1_2",
+      "role": "base",
+      "mass": 0.5,
+      "contract": "original_teleop_next_frame_v1"
+    },
+    {
+      "root": "/home/user/umidata/REPLACE_WITH_REVIEWED_CORRECTIONS",
+      "role": "correction",
+      "mass": 0.5,
+      "contract": "original_teleop_next_frame_v1"
+    }
+  ]
+}

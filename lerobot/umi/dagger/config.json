@@ -1,0 +1,170 @@
+{
+  "checkpoint": "/home/user/models/pi05_exp4_badcase1_2_0916_040000/pretrained_model_pi05compat",
+  "dataset_root": "/home/user/pika_data/dagger",
+  "default_task": "Take the snack from the table and place it in the basket, avoid the yellow can, the white paper ball, the brown paper cup, and the red water bottle",
+  "task_description": "把桌上的零食放进篮子，避开黄色罐子、白色纸团、棕色纸杯和红色水瓶",
+  "task_prompt": {
+    "enabled": true,
+    "scope": "session"
+  },
+  "model_python": "/home/user/miniconda3/envs/lerobot/bin/python",
+  "robot_ip": "192.0.2.13",
+  "fps": 30,
+  "image_storage": "video",
+  "storage_format": "umi_dagger_teleop_v2",
+  "hdf5_only": true,
+  "write_dataset_index": false,
+  "collection_stage": "dagger",
+  "runtime_log_dir": "/home/user/pika_logs/dagger",
+  "embed_camera_videos": true,
+  "inference_mode": "rtc",
+  "model_execution": {
+    "mode": "cumulative_interpolated",
+    "servo_period_seconds": 0.01,
+    "interpolation_steps": 3,
+    "timing_policy": "velocity_limited",
+    "max_velocity_limited_waypoint_seconds": 0.75,
+    "execution_slack_seconds": 0.05,
+    "max_servo_gap_seconds": 0.1,
+    "max_waypoint_seconds": 0.08,
+    "ik_budget_seconds": 0.028
+  },
+  "visualization": {
+    "enabled": true,
+    "show_windows": true,
+    "save_plots": false
+  },
+  "teleop_export": {
+    "enabled": false,
+    "min_frames": 2,
+    "max_gap_seconds": 0.1
+  },
+  "return_home": {
+    "backend": "existing_connection",
+    "enabled": true,
+    "command": [
+      "/home/user/miniconda3/bin/conda",
+      "run",
+      "--no-capture-output",
+      "-n",
+      "control",
+      "python3",
+      "/home/user/lerobot/umi/22.07/TCB_SDK/example/go_home.py"
+    ],
+    "timeout_seconds": 90,
+    "expected_joints_deg": [
+      0,
+      0,
+      0,
+      -35,
+      0,
+      0,
+      0
+    ],
+    "tolerance_deg": 1.0
+  },
+  "rtc": {
+    "queue_threshold": 45,
+    "execution_horizon": 16,
+    "max_guidance_weight": 10.0,
+    "prefix_attention_schedule": "EXP",
+    "exp_schedule_sharpness": 1.0,
+    "num_inference_steps": 10
+  },
+  "input_device": "pedal",
+  "pedal": {
+    "mode": "rollout",
+    "vendor": "413d",
+    "product": "553a",
+    "double_click_seconds": 0.45,
+    "bindings": {
+      "left": [
+        28
+      ],
+      "middle": [
+        35
+      ],
+      "right": [
+        48
+      ]
+    }
+  },
+  "freshness_seconds": 0.5,
+  "max_translation_step_m": 0.005,
+  "max_rotation_step_deg": 3.0,
+  "max_joint_step_deg": 2.0,
+  "max_anchor_distance_m": 0.5,
+  "min_z_m": 0.12,
+  "max_z_m": 0.6,
+  "servo_profiles": {
+    "home": {
+      "speed_percent": 30,
+      "vmax": 30.0,
+      "amax": 1500.0,
+      "jmax": 25000.0
+    },
+    "model": {
+      "speed_percent": 60,
+      "vmax": 60.0,
+      "amax": 3000.0,
+      "jmax": 50000.0
+    },
+    "human": {
+      "speed_percent": 30,
+      "vmax": 60.0,
+      "amax": 3000.0,
+      "jmax": 50000.0
+    }
+  },
+  "human_control": {
+    "bounded_ik": true,
+    "ik_budget_seconds": 0.028,
+    "ik_primary_seconds": 0.014,
+    "mode": "original",
+    "hz": 30.0,
+    "max_ik_jump_deg": 40.0,
+    "gain": 12.0,
+    "damping": 0.01,
+    "max_linear_velocity_m_s": 0.25,
+    "max_angular_velocity_deg_s": 60.0,
+    "max_joint_velocity_deg_s": 60.0,
+    "max_joint_acceleration_deg_s2": 300.0,
+    "max_joint_jerk_deg_s3": 10000.0,
+    "tracking_slowdown_start_deg": 0.35,
+    "tracking_slowdown_stop_deg": 0.8,
+    "velocity_filter_omega": 30.0,
+    "position_deadband_m": 0.0002,
+    "rotation_deadband_deg": 0.05,
+    "max_control_gap_seconds": 0.1
+  },
+  "model_height_guard": {
+    "target_policy": "clip",
+    "max_clip_m": 0.005,
+    "max_continuous_seconds": 0.5,
+    "measured_tolerance_m": 0.001,
+    "ik_margin_m": 0.001
+  },
+  "start_reference": {
+    "pose": [
+      0.3931617141,
+      0.0,
+      0.5082967239,
+      -7.81e-07,
+      0.4617502423,
+      -7.81e-07,
+      0.8870099851
+    ],
+    "description": "go_home.py 当前目标关节 [0,0,0,-35,0,0,0] 的URDF正解，仅作起点提示",
+    "position_tolerance_m": 0.03,
+    "rotation_tolerance_deg": 10.0
+  },
+  "gripper_speed_rad_s": 1.5,
+  "gripper_deadband_rad": 0.01,
+  "sensor_sync": {
+    "enabled": true,
+    "max_age_seconds": 0.1,
+    "max_camera_age_seconds": 0.15,
+    "max_skew_seconds": 0.05,
+    "camera_skew_seconds": 0.025
+  }
+}

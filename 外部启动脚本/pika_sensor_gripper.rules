@@ -1,0 +1,8 @@
+# PIKA: keep each device on its currently connected USB port.
+# Installed as zz-pika-sensor-gripper.rules, AFTER generic legacy rules.
+# udev 249 rejects SYMLINK-=. Replace and finalize each alias list instead.
+# Keep serial by-path links; identical chips have an ambiguous by-id name.
+SUBSYSTEM=="tty", KERNEL=="ttyUSB*", KERNELS=="1-8.4", ATTRS{idVendor}=="1a86", ATTRS{idProduct}=="7522", MODE="0666", OPTIONS+="link_priority=100", SYMLINK:="ttyUSB50 serial/by-path/$env{ID_PATH}-port0"
+SUBSYSTEM=="tty", KERNEL=="ttyUSB*", KERNELS=="1-5.4", ATTRS{idVendor}=="1a86", ATTRS{idProduct}=="7522", MODE="0666", OPTIONS+="link_priority=100", SYMLINK:="ttyUSB60 serial/by-path/$env{ID_PATH}-port0"
+SUBSYSTEM=="video4linux", KERNEL=="video*", KERNELS=="1-8.1", ATTR{index}=="0", ATTRS{idVendor}=="1bcf", ATTRS{idProduct}=="2cd1", MODE="0666", OPTIONS+="link_priority=100", SYMLINK:="video50 v4l/by-path/$env{ID_PATH}-video-index0"
+SUBSYSTEM=="video4linux", KERNEL=="video*", KERNELS=="1-5.1", ATTR{index}=="0", ATTRS{idVendor}=="1bcf", ATTRS{idProduct}=="2cd1", MODE="0666", OPTIONS+="link_priority=100", SYMLINK:="video60 v4l/by-path/$env{ID_PATH}-video-index0"
